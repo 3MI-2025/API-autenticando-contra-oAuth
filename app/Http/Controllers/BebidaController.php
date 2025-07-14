@@ -10,7 +10,7 @@ class BebidaController extends Controller
 
     public function Index(){
         $bebidas = Bebida::all();
-        return view("index", ["bebidas" => $bebidas]);
+        return $bebidas;
     }
 
     public function Insertar(Request $request){
@@ -21,33 +21,31 @@ class BebidaController extends Controller
         $bebida->tipo = $request->post("tipo");
         $bebida->marca = $request->post("marca");
         $bebida->save();
-        return redirect("/")->with("bebidaAgregada", true);
+        return $bebida;
     }
 
     public function Detalle(Request $request, $id){
         $bebida = Bebida::findOrFail($id); 
-        return view("detalle", ["bebida" => $bebida]);
+        return $bebida;
     }
    
     public function Eliminar(Request $request, $id){
         $bebida = Bebida::findOrFail($id);
         $bebida->delete();
-        return redirect("/")->with("bebidaEliminada", true);
+        return [
+            "mensaje" => "Bebida " . $id . " eliminada"
+        ];
     }
 
-    public function BuscarParaEditar(Request $request, $id){
+
+    public function Editar(Request $request, $id){
         $bebida = Bebida::findOrFail($id);
-        return view("editar", ["bebida" => $bebida]);
-    }
-
-    public function Editar(Request $request){
-        $bebida = Bebida::findOrFail($request->id);
         $bebida->nombre = $request->nombre;
         $bebida->capacidad = $request->capacidad;
         $bebida->stock = $request->stock;   
         $bebida->tipo = $request->tipo;
         $bebida->marca = $request->marca;
         $bebida->save();
-        return redirect("/")->with("bebidaEditada", true);
+        return $bebida;
     }
 }
