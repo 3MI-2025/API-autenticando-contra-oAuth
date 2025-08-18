@@ -20,6 +20,7 @@ class BebidaController extends Controller
         $bebida->stock = $request->post("stock");
         $bebida->tipo = $request->post("tipo");
         $bebida->marca = $request->post("marca");
+        $bebida->creador = $request->user['name'];
         $bebida->save();
         return $bebida;
     }

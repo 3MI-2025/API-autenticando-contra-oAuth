@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer("stock");
             $table->string("tipo");
             $table->string("marca");
+            $table->string("creador");
             $table->softDeletes();
             $table->timestamps();
         });
